@@ -3,6 +3,7 @@ package org.dflib.jjava.distro;
 import org.dflib.jjava.jupyter.channels.JupyterConnection;
 import org.dflib.jjava.jupyter.kernel.KernelConnectionProperties;
 import org.dflib.jjava.kernel.JavaKernel;
+import org.dflib.jjava.kernel.magics.ClassOutputDirMagic;
 import org.dflib.jjava.kernel.magics.ClasspathMagic;
 import org.dflib.jjava.kernel.magics.JarsMagic;
 import org.dflib.jjava.kernel.magics.LoadMagic;
@@ -64,9 +65,11 @@ public class JJava {
                 .extensionsEnabled(Env.extensionsEnabled())
                 .compilerOpts(Env.compilerOpts())
                 .timeout(timeout.time, timeout.timeUnit)
+                .classOutputDir(Env.classOutputDir())
 
                 .lineMagic("load", new LoadMagic())
                 .lineMagic("classpath", new ClasspathMagic())
+                .lineMagic("classOutputDir", new ClassOutputDirMagic())
                 .lineMagic("time", timeMagic)
 
                 .lineMagic("maven", new MavenMagic(mavenResolver))

@@ -24,6 +24,11 @@ public class CodeEvaluator {
     private static final Pattern WHITESPACE_PREFIX = Pattern.compile("(?:^|\r?\n)(?<ws>\\s*).*$");
     private static final Pattern LAST_LINE = Pattern.compile("(?:^|\r?\n)(?<last>.*)$");
 
+    /**
+     * A system property that notebook code can read to find the active class output dir.
+     */
+    public static final String CLASS_OUTPUT_DIR_PROPERTY = "jjava.class.output.dir";
+
     private static final String NO_MAGIC_RETURN = "\"__NO_MAGIC_RETURN\"";
     private static final String INDENTATION = "  ";
 
@@ -258,6 +263,23 @@ public class CodeEvaluator {
 
     public ClassLoader getClassLoader() {
         return loaderDelegate.getClassLoader();
+    }
+
+    /**
+     * Starts writing the bytecode of all classes defined by evaluated code (including those defined so far) to the
+     * given directory, in the standard class-file layout. Pass null to stop.
+     */
+    public void setClassOutputDir(java.nio.file.Path dir) {
+        loaderDelegate.setClassOutputDir(dir);
+        if (dir != null) {
+            System.setProperty(CLASS_OUTPUT_DIR_PROPERTY, dir.toAbsolutePath().toString());
+        } else {
+            System.clearProperty(CLASS_OUTPUT_DIR_PROPERTY);
+        }
+    }
+
+    public java.nio.file.Path getClassOutputDir() {
+        return loaderDelegate.getClassOutputDir();
     }
 
     static final class SimpleExecControlProvider implements ExecutionControlProvider {

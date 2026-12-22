@@ -7,6 +7,7 @@ import org.dflib.jjava.jupyter.kernel.magic.MagicTranspiler;
 import org.dflib.jjava.jupyter.kernel.magic.MagicsResolver;
 import org.dflib.jjava.kernel.execution.CodeEvaluator;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -23,6 +24,7 @@ public abstract class JavaKernelBuilder<
     protected long timeoutDuration;
     protected TimeUnit timeoutUnit;
     protected final List<String> compilerOpts;
+    protected Path classOutputDir;
 
     protected JavaKernelBuilder() {
         this.compilerOpts = new ArrayList<>();
@@ -30,6 +32,14 @@ public abstract class JavaKernelBuilder<
 
     public B compilerOpts(Iterable<String> opts) {
         opts.forEach(this.compilerOpts::add);
+        return (B) this;
+    }
+
+    /**
+     * Enables dumping of the bytecode of all notebook-defined classes to the given directory.
+     */
+    public B classOutputDir(Path classOutputDir) {
+        this.classOutputDir = classOutputDir;
         return (B) this;
     }
 
@@ -55,7 +65,11 @@ public abstract class JavaKernelBuilder<
     protected CodeEvaluator buildCodeEvaluator(String name) {
         long timeoutDuration = this.timeoutUnit != null ? this.timeoutDuration : -1;
         TimeUnit timeoutUnit = this.timeoutUnit != null ? this.timeoutUnit : TimeUnit.MILLISECONDS;
-        return new CodeEvaluator(name, timeoutDuration, timeoutUnit);
+        CodeEvaluator evaluator = new CodeEvaluator(name, timeoutDuration, timeoutUnit);
+        if (classOutputDir != null) {
+            evaluator.setClassOutputDir(classOutputDir);
+        }
+        return evaluator;
     }
 
     protected MagicsResolver buildMagicsResolver(MagicTranspiler transpiler) {

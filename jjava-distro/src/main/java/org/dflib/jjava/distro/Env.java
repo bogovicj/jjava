@@ -27,6 +27,8 @@ final class Env {
     // not used by JJava, but rather by the kernel launcher script
     public static final String JJAVA_JVM_OPTS = "JJAVA_JVM_OPTS";
 
+    public static final String JJAVA_CLASS_OUTPUT_DIR = "JJAVA_CLASS_OUTPUT_DIR";
+
     public static String timeout() {
         return System.getenv(Env.JJAVA_TIMEOUT);
     }
@@ -46,6 +48,14 @@ final class Env {
     public static List<String> compilerOpts() {
         String optsString = System.getenv(Env.JJAVA_COMPILER_OPTS);
         return optsString != null ? Opts.splitOpts(optsString) : java.util.List.of();
+    }
+
+    /**
+     * @return a directory to dump the bytecode of notebook-defined classes into, or null if not configured
+     */
+    public static java.nio.file.Path classOutputDir() {
+        String dir = System.getenv(Env.JJAVA_CLASS_OUTPUT_DIR);
+        return dir != null && !dir.isBlank() ? java.nio.file.Path.of(dir.trim()).toAbsolutePath() : null;
     }
 
     public static String extraClasspath() {
