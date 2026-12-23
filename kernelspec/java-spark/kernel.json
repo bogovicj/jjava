@@ -1,0 +1,17 @@
+{
+    "argv": [
+        "java",
+        "-jar",
+        "{resource_dir}/jjava-launcher.jar",
+        "{resource_dir}/jjava.jar",
+        "{connection_file}"
+    ],
+    "display_name": "Java (jjava, Spark)",
+    "language": "java",
+    "interrupt_mode": "message",
+    "env": {
+        "JJAVA_JVM_OPTS": "--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED -Djdk.reflect.useDirectMethodHandle=false -XX:+IgnoreUnrecognizedVMOptions"
+    },
+    "metadata": {
+    }
+}

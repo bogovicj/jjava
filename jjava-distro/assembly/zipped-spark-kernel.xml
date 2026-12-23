@@ -1,0 +1,22 @@
+<assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.3"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.3 http://maven.apache.org/xsd/assembly-1.1.3.xsd">
+    <!-- Same kernel as zipped-kernel.xml, but with a kernel.json that passes the JVM flags Apache Spark needs on
+         Java 17+ (via JJAVA_JVM_OPTS), so it can be installed without editing. The id is "kernelspec-spark", not
+         "spark-kernelspec", so that the file does not match the "jjava-*-kernelspec.zip" pattern of the default zip. -->
+    <id>kernelspec-spark</id>
+    <includeBaseDirectory>false</includeBaseDirectory>
+    <files>
+        <file>
+            <source>${project.build.directory}/jjava-distro-${project.version}.jar</source>
+            <destName>jjava.jar</destName>
+        </file>
+        <file>
+            <source>../jjava-launcher/${project.build.directory}/jjava-launcher-${project.version}.jar</source>
+            <destName>jjava-launcher.jar</destName>
+        </file>
+        <file>
+            <source>../kernelspec/java-spark/kernel.json</source>
+        </file>
+    </files>
+</assembly>

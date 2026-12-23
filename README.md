@@ -19,6 +19,20 @@ _More detailed instructions are available in the [documentation](https://dflib.o
 2.  Unzip it into a temporary location.
 3.  Run the `jupyter kernelspec install path/to/downloaded/folder --user --name=java`
 
+### Kernel for Apache Spark
+
+The build also produces `jjava-<version>-kernelspec-spark.zip`. It is the same kernel, with a `kernel.json` that passes
+the JVM flags Spark needs on Java 17+ (in `JJAVA_JVM_OPTS`) and the display name "Java (jjava, Spark)". Install it
+next to the default kernel, under its own name:
+
+```bash
+unzip jjava-distro/target/jjava-*-kernelspec-spark.zip -d jjava-spark-kernelspec
+jupyter kernelspec install jjava-spark-kernelspec --user --name=jjava-spark
+```
+
+To run notebook code on a Spark cluster whose executors are separate JVMs, also call `%classOutputDir` and set
+`spark.repl.class.outputDir` to `System.getProperty("jjava.class.output.dir")`.
+
 ## Project Links
 
 * [Website](https://dflib.org/)

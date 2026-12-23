@@ -164,6 +164,7 @@
 
                             <descriptors>
                                 <descriptor>assembly/zipped-kernel.xml</descriptor>
+                                <descriptor>assembly/zipped-spark-kernel.xml</descriptor>
                             </descriptors>
                             <formats>
                                 <format>zip</format>
